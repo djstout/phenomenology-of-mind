@@ -47,7 +47,7 @@ OUT = ROOT / "build" / "The Phenomenology of Mind.epub"
 BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/phenomenology-of-mind/1910"))
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/phenomenology-of-mind"
 SCANS = ["https://archive.org/details/cu31924097557171", "https://archive.org/details/phenomenologyofm02hege"]
 TITLE, AUTHOR, TRANSLATOR = "The Phenomenology of Mind", "G. W. F. Hegel", "J. B. Baillie"

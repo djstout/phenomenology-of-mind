@@ -31,6 +31,7 @@ PRINT_CSS = """
 }
 @page cover { margin: 0; @top-center { content: none } @bottom-center { content: none } }
 @page front { @top-center { content: none } @bottom-center { content: none } }
+@page divider { @top-center { content: none } @bottom-center { content: none } }
 @page :blank { @top-center { content: none } @bottom-center { content: none } }
 
 html { font-family: "Iowan Old Style", "Palatino", "Georgia", serif; font-size: 10.5pt; }
@@ -38,6 +39,8 @@ body { padding: 0; margin: 0; }
 section.chapter { page-break-before: always; }
 section.cover-page { page: cover; }
 section.front { page: front; }
+section.divider { page: divider; }
+.title-page, .title-page p, .title-page h1 { hyphens: none; -webkit-hyphens: none; }
 .chapter-header .h-title { string-set: chapter attr(data-run); bookmark-level: 1; }
 .hgroup h2.h-title { bookmark-level: 2; }
 h3, h4, h5, h6 { bookmark-level: none; }
@@ -105,7 +108,15 @@ def main():
             continue
         b = fix_links(body_of((oebps / f).read_text(encoding="utf-8")), here)
         b = re.sub(r'\bTap (any|a|the)\b', r'Click \1', b).replace(" tap ", " click ")
-        cls = "chapter front" if here == "title" else "chapter"
+        is_divider = (
+            here != "title"
+            and '<p>' not in b
+            and '<p class="first">' not in b
+            and ('part-header' in b or 'chapter-header' in b)
+            and 'toc-list' not in b
+            and 'title-page' not in b
+        )
+        cls = "chapter front" if here == "title" else ("chapter divider" if is_divider else "chapter")
         sections.append(f'<section class="{cls}" id="{here}">{b}</section>')
 
     css = (oebps / "style.css").read_text(encoding="utf-8")

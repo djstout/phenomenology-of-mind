@@ -32,6 +32,17 @@ PROOFREADING = [
     (1227, "II.—Q", ""),
     (409, "o ‘erthrown", "o’erthrown"),
     (1326, "“drama.” + The Epic", "“drama.” † The Epic"),
+    # OCR-dropped first period in i.e. (verified against 1910 print)
+    (97, "comes about, ie. the way", "comes about, i.e. the way"),
+    (170, "“intending,” ie. it has", "“intending,” i.e. it has"),
+    (178, "opposite, ie.", "opposite, i.e."),
+    (186, "this medium; ie. this universal", "this medium; i.e. this universal"),
+    (308, "to an other, ie. its relation", "to an other, i.e. its relation"),
+    (370, "the real man, ie. his", "the real man, i.e. his"),
+    (450, "individuality, ie. individuality", "individuality, i.e. individuality"),
+    (451, "richer nature, ie.", "richer nature, i.e."),
+    (479, "“share,” ie. fair", "“share,” i.e. fair"),
+    (1401, "by an external, ie. alien", "by an external, i.e. alien"),
 ]
 
 DATES_ON_PAGE = []
